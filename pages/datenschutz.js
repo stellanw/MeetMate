@@ -77,9 +77,10 @@ export default function PrivacyPage() {
                 Datenbank. Region: {DATABASE_REGION}.
               </li>
               <li>
-                <strong>Resend</strong> (Resend Inc., USA) verschickt die E-Mails
-                zum Zurücksetzen des Passworts. Dafür bekommt Resend deine
-                E-Mail-Adresse.
+                <strong>Hetzner</strong> (Hetzner Online GmbH, Deutschland)
+                verschickt die E-Mails zum Zurücksetzen des Passworts über unser
+                Postfach. Dafür wird deine E-Mail-Adresse an den Mailserver
+                übergeben.
               </li>
               <li>
                 <strong>WeatherAPI</strong> liefert das Wetter auf der

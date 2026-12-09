@@ -30,7 +30,7 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 
 ## Tech stack
 
-Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (email/password with bcrypt, JWT sessions) · Resend · Fuse.js · react-day-picker · Jest & React Testing Library
+Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (email/password with bcrypt, JWT sessions) · Nodemailer (SMTP) · Fuse.js · react-day-picker · Jest & React Testing Library
 
 ## Local development
 
@@ -48,7 +48,7 @@ You need:
 | `NEXTAUTH_SECRET` | `openssl rand -base64 32` |
 | `NEXTAUTH_URL` | `http://localhost:3000` (or your production URL) |
 | `WEATHER_API_KEY` | A free key from [weatherapi.com](https://www.weatherapi.com) |
-| `RESEND_API_KEY`, `EMAIL_FROM` | Password reset emails via [Resend](https://resend.com), e.g. `MeetMate <hallo@your-domain.de>`. Optional locally: without them the reset link is printed in the terminal. |
+| `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Password reset emails via SMTP, e.g. a mailbox of your web hosting (or `RESEND_API_KEY` for [Resend](https://resend.com) instead). Optional locally: without them the reset link is printed in the terminal. |
 
 ## Scripts
 
