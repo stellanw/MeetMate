@@ -24,6 +24,9 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 - "Next activity" highlight and current weather
 - Calendar view with all activities per day
 - Friends list with fuzzy search, friend requests (send / accept / deny) and removing friends
+- Privacy: activities are only visible to their author, the author's mates and participants; no emails in public lists
+- Delete your own account (removes activities, mates and requests)
+- Impressum and privacy policy pages
 
 ## Tech stack
 

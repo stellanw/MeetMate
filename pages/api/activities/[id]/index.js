@@ -1,14 +1,17 @@
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/pages/api/auth/[...nextauth]";
 import dbConnect from "@/db/connect";
 import Activity from "@/db/models/Activity";
+import { canSeeActivity, isValidId, requireUser } from "@/utils/apiSession";
 
 export default async function handler(request, response) {
+  const user = await requireUser(request, response);
+  if (!user) return;
+
   await dbConnect();
   const { id } = request.query;
 
-  const activity = await Activity.findById(id);
-  if (!activity) {
+  // activities the user may not see answer like missing ones
+  const activity = isValidId(id) ? await Activity.findById(id) : null;
+  if (!activity || !canSeeActivity(activity, user)) {
     return response.status(404).json({ status: "Not Found" });
   }
 
@@ -17,17 +20,13 @@ export default async function handler(request, response) {
   }
 
   // editing and deleting is only allowed for the author
-  const session = await getServerSession(request, response, authOptions);
-  if (!session) {
-    return response.status(401).json({ message: "Not signed in" });
-  }
-  if (activity.authorId !== session.user.id) {
+  if (activity.authorId !== user.id) {
     return response.status(403).json({ message: "Only the author can do this" });
   }
 
   if (request.method === "PUT") {
     // author and participants never change through the edit form
-    const { participants, author, authorId, ...activityData } = request.body;
+    const { _id, participants, author, authorId, ...activityData } = request.body;
     await Activity.findByIdAndUpdate(id, activityData);
     return response.status(200).json({ status: `Activity ${id} updated!` });
   }

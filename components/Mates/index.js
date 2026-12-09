@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import useSWR from "swr";
+import { useSession } from "next-auth/react";
 import Fuse from "fuse.js";
 import { FiUserPlus, FiPlus, FiX } from "react-icons/fi";
 import useAuthentication from "@/pages/api/auth/useAuthentication";
@@ -9,8 +10,12 @@ import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/Form";
 import { Row, Stack } from "@/components/ui/Layout";
 import { StatusText } from "@/components/ui/Typography";
-import handleDeleteClick from "@/utils/pages/friendlist/handleDeleteClick";
-import handleSendFriendRequest from "@/utils/pages/friendlist/handleSendFriendRequest";
+import {
+  acceptMateRequest,
+  declineMateRequest,
+  removeMate,
+  sendMateRequest,
+} from "@/utils/mateActions";
 
 /* Content of the "Meine Mates" page: search, requests, friend list */
 const fuseOptions = {
@@ -31,10 +36,12 @@ const fuseOptions = {
 };
 
 export default function Mates() {
-  const { authenticated, loading, session } = useAuthentication();
-  const userId = session?.user?.id;
-  const [myMates, setMyMates] = useState([]);
-  const [friendRequests, setFriendRequests] = useState([]);
+  const { authenticated, loading } = useAuthentication();
+  // the live session: update() reloads friends and requests after each action
+  const { data: session, update } = useSession();
+  const myMates = session?.user?.friends ?? [];
+  const friendRequests = session?.user?.friendRequests ?? [];
+  const [sentRequests, setSentRequests] = useState([]);
   const [showRequestWindow, setShowRequestWindow] = useState(false);
   const [mates, setMates] = useState([]);
   const [fuse, setFuse] = useState(null);
@@ -42,12 +49,16 @@ export default function Mates() {
   const { data: allUser, error: error2, isLoading } = useSWR(`/api/users`);
 
   useEffect(() => {
-    if (session) {
-      setMyMates(session.user?.friends);
-      setFriendRequests(session.user?.friendRequests);
-      setFuse(new Fuse(allUser, fuseOptions));
+    if (session && Array.isArray(allUser)) {
+      // never offer yourself as a mate
+      const others = allUser.filter((user) => user._id !== session.user.id);
+      setFuse(new Fuse(others, fuseOptions));
     }
   }, [session, allUser]);
+
+  async function handleMateAction(action, id) {
+    if (await action(id)) await update();
+  }
 
   function handleSearch(event) {
     const searchTerm = event.target.value.trim();
@@ -75,11 +86,10 @@ export default function Mates() {
     );
   }
 
-  const isFriend = (mateId) =>
-    session.user.friends.some((friend) => friend === mateId);
+  const isFriend = (mateId) => myMates.includes(mateId);
 
-  const friends = (allUser ?? []).filter((user) =>
-    myMates.find((friend) => friend === user._id)
+  const friends = (Array.isArray(allUser) ? allUser : []).filter((user) =>
+    myMates.includes(user._id)
   );
 
   return (
@@ -101,15 +111,13 @@ export default function Mates() {
           </Button>
         </Row>
 
-        {allUser && myMates && (
+        {Array.isArray(allUser) && (
           <FriendRequest
             showRequestWindow={showRequestWindow}
             friendRequestList={friendRequests}
             allUsers={allUser}
-            session={session}
-            myMates={myMates}
-            setMyMates={setMyMates}
-            userId={userId}
+            onAccept={(id) => handleMateAction(acceptMateRequest, id)}
+            onDecline={(id) => handleMateAction(declineMateRequest, id)}
           />
         )}
       </div>
@@ -121,19 +129,19 @@ export default function Mates() {
               <FriendCard key={mate._id} name={mate.name}>
                 {isFriend(mate._id) ? (
                   <span>Mate ✓</span>
+                ) : sentRequests.includes(mate._id) ? (
+                  <span>Angefragt</span>
                 ) : (
                   <Button
                     $square
                     $variant="confirm"
                     aria-label={`Freundschaftsanfrage an ${mate.name} senden`}
-                    onClick={() =>
-                      handleSendFriendRequest(
-                        mate._id,
-                        userId,
-                        setFriendRequests,
-                        friendRequests
-                      )
-                    }
+                    onClick={async () => {
+                      if (await sendMateRequest(mate._id)) {
+                        setSentRequests([...sentRequests, mate._id]);
+                        await update(); // they may have asked you first → now mates
+                      }
+                    }}
                   >
                     <FiPlus />
                   </Button>
@@ -154,9 +162,7 @@ export default function Mates() {
                   $square
                   $variant="alert"
                   aria-label={`${user.name} aus meinen Mates entfernen`}
-                  onClick={() =>
-                    handleDeleteClick(user._id, userId, myMates, setMyMates)
-                  }
+                  onClick={() => handleMateAction(removeMate, user._id)}
                 >
                   <FiX />
                 </Button>

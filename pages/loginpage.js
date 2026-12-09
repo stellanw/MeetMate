@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { FiGithub } from "react-icons/fi";
 import PageLayout from "@/components/Layout/PageLayout";
 import AuthForm, { useSubmit } from "@/components/AuthForm";
+import { LegalLinks } from "@/components/Legal";
 import { Button } from "@/components/ui/Button";
 import { FormGrid, FormLabel, FormMessage, TextInput } from "@/components/ui/Form";
 import { Divider, Row, Stack } from "@/components/ui/Layout";
@@ -56,6 +57,8 @@ export default function LoginPage() {
           Noch kein Konto? <TextLink href="/registrieren">Registrieren</TextLink>
         </p>
       </Stack>
+
+      <LegalLinks />
     </PageLayout>
   );
 }

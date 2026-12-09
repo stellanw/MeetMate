@@ -1,7 +1,6 @@
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/pages/api/auth/[...nextauth]";
 import dbConnect from "@/db/connect";
 import Activity from "@/db/models/Activity";
+import { canSeeActivity, isValidId, requireUser } from "@/utils/apiSession";
 
 /*
  * POST   /api/activities/:id/join → current user joins
@@ -9,17 +8,15 @@ import Activity from "@/db/models/Activity";
  * The user always comes from the session, never from the request body.
  */
 export default async function handler(request, response) {
-  const session = await getServerSession(request, response, authOptions);
-  if (!session) {
-    return response.status(401).json({ message: "Not signed in" });
-  }
+  const user = await requireUser(request, response);
+  if (!user) return;
 
   await dbConnect();
   const { id } = request.query;
-  const userId = session.user.id;
+  const userId = user.id;
 
-  const activity = await Activity.findById(id);
-  if (!activity) {
+  const activity = isValidId(id) ? await Activity.findById(id) : null;
+  if (!activity || !canSeeActivity(activity, user)) {
     return response.status(404).json({ message: "Not found" });
   }
 

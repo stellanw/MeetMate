@@ -1,6 +1,7 @@
 import dbConnect from "@/db/connect";
 import User from "@/db/models/User";
 import { sendEmail } from "@/utils/email";
+import { APP_NAME } from "@/utils/site";
 import {
   EMAIL_COLLATION,
   RESET_REQUEST_COOLDOWN_SECONDS,
@@ -61,9 +62,9 @@ export default async function handler(request, response) {
   try {
     await sendEmail({
       to: user.email,
-      subject: "Dein neues Passwort für MeetMate",
-      text: `${greeting}\n\nüber diesen Link legst du ein neues Passwort fest:\n${link}\n\nDer Link ist ${RESET_TOKEN_MINUTES} Minuten gültig. Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.\n\nMeetMate`,
-      html: `<p>${escapeHtml(greeting)}</p><p>über diesen Link legst du ein neues Passwort fest:</p><p><a href="${link}">Neues Passwort festlegen</a></p><p>Der Link ist ${RESET_TOKEN_MINUTES} Minuten gültig. Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.</p><p>MeetMate</p>`,
+      subject: `Dein neues Passwort für ${APP_NAME}`,
+      text: `${greeting}\n\nüber diesen Link legst du ein neues Passwort fest:\n${link}\n\nDer Link ist ${RESET_TOKEN_MINUTES} Minuten gültig. Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.\n\n${APP_NAME}`,
+      html: `<p>${escapeHtml(greeting)}</p><p>über diesen Link legst du ein neues Passwort fest:</p><p><a href="${link}">Neues Passwort festlegen</a></p><p>Der Link ist ${RESET_TOKEN_MINUTES} Minuten gültig. Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.</p><p>${escapeHtml(APP_NAME)}</p>`,
     });
   } catch (error) {
     console.error(error);

@@ -17,10 +17,11 @@ import { StatusText } from "@/components/ui/Typography";
 
 export default function HomePage() {
   const { data: session, status } = useSession();
-  const { data: activities, isLoading: activitiesIsLoading } =
-    useSWR("/api/activities");
-  const { data: appUsers, isLoading: appUsersIsLoading } = useSWR("/api/users");
-  const [appUserFriendsList, setAppUserFriendsList] = useState([]);
+  // only fetched when signed in – both routes need a session
+  const { data: activities, isLoading: activitiesIsLoading } = useSWR(
+    session ? "/api/activities" : null
+  );
+  const appUserFriendsList = session?.user?.friends ?? [];
   const [weather, setWeather] = useState(null);
   const [condition, setCondition] = useState(null);
   const [city, setCity] = useState("Berlin");
@@ -56,34 +57,26 @@ export default function HomePage() {
 
         setWeather(mainTemp);
         setCondition(condition);
-        if (appUsers && session?.user?.id) {
-          const user = appUsers.find((user) => user._id === session.user.id);
-          setAppUserFriendsList(user?.friends || []);
-        }
       } catch (error) {
         console.error(error);
       }
     }
 
-    if (appUsers) {
+    if (session) {
       fetchData();
     }
-  }, [appUsers, session, city]);
+  }, [session, city]);
 
-  if (
-    activitiesIsLoading ||
-    status === "loading" ||
-    appUsersIsLoading ||
-    !appUsers
-  )
-    return <StatusText>Lädt …</StatusText>;
-
-  if (!activities)
-    return <StatusText>Daten konnten nicht geladen werden.</StatusText>;
+  if (status === "loading") return <StatusText>Lädt …</StatusText>;
 
   if (!session) {
     return <LoginPage />;
   }
+
+  if (activitiesIsLoading) return <StatusText>Lädt …</StatusText>;
+
+  if (!activities)
+    return <StatusText>Daten konnten nicht geladen werden.</StatusText>;
 
   const handleSearch = (searchTerm) => {
     setSearchTerm(searchTerm);

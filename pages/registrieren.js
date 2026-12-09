@@ -61,6 +61,10 @@ export default function RegisterPage() {
         <p>
           Schon ein Konto? <TextLink href="/">Anmelden</TextLink>
         </p>
+        <FormHint>
+          Mit der Registrierung gilt unsere{" "}
+          <TextLink href="/datenschutz">Datenschutzerklärung</TextLink>.
+        </FormHint>
       </AuthForm>
     </PageLayout>
   );
