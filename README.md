@@ -16,7 +16,7 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 
 ## Features
 
-- Sign in with GitHub or email + password (registration, password reset by email, lockout after repeated failed logins)
+- Sign in with email + password (registration, password reset by email, lockout after repeated failed logins); the original GitHub login was replaced
 - Create, edit, delete and join activities (name, date, time, location, category, description)
 - Color-coded categories: sports, outdoor, food & drinks, culture, party, cozy, other
 - Feed of your friends' upcoming activities, sorted by date; expired ones are hidden
@@ -30,7 +30,7 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 
 ## Tech stack
 
-Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (GitHub + email/password with bcrypt) · Resend · Fuse.js · react-day-picker · Jest & React Testing Library
+Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (email/password with bcrypt, JWT sessions) · Resend · Fuse.js · react-day-picker · Jest & React Testing Library
 
 ## Local development
 
@@ -45,7 +45,6 @@ You need:
 | Variable | Where to get it |
 | --- | --- |
 | `MONGODB_URI` | A MongoDB database, e.g. a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster |
-| `GITHUB_ID`, `GITHUB_SECRET` | A [GitHub OAuth App](https://github.com/settings/developers) with callback URL `http://localhost:3000/api/auth/callback/github` |
 | `NEXTAUTH_SECRET` | `openssl rand -base64 32` |
 | `NEXTAUTH_URL` | `http://localhost:3000` (or your production URL) |
 | `WEATHER_API_KEY` | A free key from [weatherapi.com](https://www.weatherapi.com) |

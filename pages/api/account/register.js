@@ -45,7 +45,7 @@ export default async function handler(request, response) {
     return response.status(409).json({
       message: existing.passwordHash
         ? "Mit dieser E-Mail gibt es schon ein Konto. Melde dich an oder setze dein Passwort zurück."
-        : "Diese E-Mail gehört zu einem GitHub-Konto. Melde dich mit GitHub an oder lege über „Passwort vergessen“ ein Passwort fest.",
+        : "Mit dieser E-Mail gibt es schon ein Konto. Lege über „Passwort vergessen“ ein Passwort fest.",
     });
   }
 

@@ -25,11 +25,7 @@ export default function PrivacyPage() {
                 <li>deinen Namen und deine E-Mail-Adresse,</li>
                 <li>
                   dein Passwort, nur verschlüsselt als Hash (niemand kann es
-                  lesen), wenn du dich mit E-Mail und Passwort registrierst,
-                </li>
-                <li>
-                  beim Login mit GitHub: deinen GitHub-Namen, dein Profilbild
-                  und deine GitHub-Kennung,
+                  lesen),
                 </li>
                 <li>
                   die Aktivitäten, die du anlegst (Name, Datum, Uhrzeit, Ort,
@@ -84,10 +80,6 @@ export default function PrivacyPage() {
                 <strong>Resend</strong> (Resend Inc., USA) verschickt die E-Mails
                 zum Zurücksetzen des Passworts. Dafür bekommt Resend deine
                 E-Mail-Adresse.
-              </li>
-              <li>
-                <strong>GitHub</strong> (GitHub Inc., USA), nur wenn du dich mit
-                GitHub anmeldest.
               </li>
               <li>
                 <strong>WeatherAPI</strong> liefert das Wetter auf der

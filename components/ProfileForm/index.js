@@ -11,7 +11,7 @@ import {
   TitleCard,
 } from "@/components/ui/Card";
 import { Container, Stack } from "@/components/ui/Layout";
-import { SectionTitle, StatusText } from "@/components/ui/Typography";
+import { SectionTitle } from "@/components/ui/Typography";
 
 /* Edit the own profile – same layout as the activity form */
 export default function ProfileForm({ onClose }) {
@@ -79,11 +79,6 @@ export default function ProfileForm({ onClose }) {
 
         <Card $padded>
           <Stack $gap="m">
-            {session?.user?.image && (
-              <StatusText as="p">
-                Dein Profilbild kommt von deinem GitHub-Account.
-              </StatusText>
-            )}
             <Button type="submit" $variant="confirm" $wide disabled={isSaving}>
               Speichern
               <FiSave />

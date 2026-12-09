@@ -1,8 +1,5 @@
 import NextAuth from "next-auth";
-import GithubProvider from "next-auth/providers/github";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { MongoDBAdapter } from "@auth/mongodb-adapter";
-import clientPromise from "@/db/mongodb";
 import dbConnect from "@/db/connect";
 import User from "@/db/models/User";
 import {
@@ -69,14 +66,6 @@ async function authorizeWithPassword(credentials) {
 
 export const authOptions = {
   providers: [
-    GithubProvider({
-      clientId: process.env.GITHUB_ID,
-      clientSecret: process.env.GITHUB_SECRET,
-      scope: "read:user",
-      // GitHub now sends an `iss` parameter in the OAuth callback (RFC 9207).
-      // Without a matching issuer, next-auth v4 rejects the login.
-      issuer: "https://github.com/login/oauth",
-    }),
     CredentialsProvider({
       id: "credentials",
       name: "E-Mail und Passwort",
@@ -88,22 +77,9 @@ export const authOptions = {
     }),
   ],
   secret: process.env.NEXTAUTH_SECRET,
-  // the adapter still stores GitHub users and accounts in MongoDB
-  adapter: MongoDBAdapter(clientPromise),
-  // password login requires JWT sessions (a signed cookie instead of a DB session)
+  // the session lives in a signed cookie (JWT); the user is loaded per request
   session: { strategy: "jwt" },
   pages: { signIn: "/loginpage" },
-
-  events: {
-    // GitHub users are created by the adapter – give them the app's fields
-    async createUser({ user }) {
-      await dbConnect();
-      await User.updateOne(
-        { _id: user.id },
-        { $set: { friends: [], friendRequests: [] } }
-      );
-    },
-  },
 
   callbacks: {
     // token.sub is the user id, set by NextAuth on sign-in

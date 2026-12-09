@@ -1,12 +1,10 @@
 import { signIn } from "next-auth/react";
-import styled from "styled-components";
-import { FiGithub } from "react-icons/fi";
 import PageLayout from "@/components/Layout/PageLayout";
 import AuthForm, { useSubmit } from "@/components/AuthForm";
 import { LegalLinks } from "@/components/Legal";
 import { Button } from "@/components/ui/Button";
 import { FormGrid, FormLabel, FormMessage, TextInput } from "@/components/ui/Form";
-import { Divider, Row, Stack } from "@/components/ui/Layout";
+import { Stack } from "@/components/ui/Layout";
 import { TextLink } from "@/components/ui/Typography";
 
 export default function LoginPage() {
@@ -42,17 +40,7 @@ export default function LoginPage() {
         <TextLink href="/passwort-vergessen">Passwort vergessen?</TextLink>
       </AuthForm>
 
-      <StyledOr>
-        <Divider />
-        <span>oder</span>
-        <Divider />
-      </StyledOr>
-
-      <Stack $gap="m">
-        <Button onClick={() => signIn("github", { callbackUrl: "/" })} $wide>
-          <FiGithub />
-          Mit GitHub anmelden
-        </Button>
+      <Stack $gap="m" $center>
         <p>
           Noch kein Konto? <TextLink href="/registrieren">Registrieren</TextLink>
         </p>
@@ -62,14 +50,3 @@ export default function LoginPage() {
     </PageLayout>
   );
 }
-
-const StyledOr = styled(Row)`
-  gap: var(--space-m);
-  font-family: var(--font-label);
-  color: var(--color-text-muted);
-
-  hr {
-    flex: 1;
-    border-top-color: var(--color-line-soft);
-  }
-`;

@@ -16,7 +16,7 @@ import {
  * POST /api/account/forgot-password { email }
  * Emails a reset link valid for RESET_TOKEN_MINUTES.
  * Always answers the same, so nobody can find out which emails have an account.
- * Works for GitHub accounts too: they can set a password this way.
+ * Accounts from the former GitHub login set their first password this way.
  */
 export default async function handler(request, response) {
   if (request.method !== "POST") {

@@ -3,9 +3,8 @@ import mongoose from "mongoose";
 const { Schema } = mongoose;
 
 /*
- * Users are created two ways:
- *   GitHub login        → by the NextAuth MongoDB adapter (same collection)
- *   email + password    → by /api/account/register
+ * Users register with email + password (/api/account/register).
+ * Older accounts come from the former GitHub login (image = GitHub picture).
  * Private fields are `select: false`, so lists like /api/users never send
  * them; load them explicitly with .select("+field") where needed.
  */

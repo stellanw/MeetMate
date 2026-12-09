@@ -52,7 +52,7 @@ async function deleteAccount(userId) {
       { $or: [{ friends: userId }, { friendRequests: userId }] },
       { $pull: { friends: userId, friendRequests: userId } }
     ),
-    // GitHub link and old database sessions of the NextAuth adapter
+    // leftovers of the former GitHub login (NextAuth adapter)
     db.collection("accounts").deleteMany({ userId: objectId }),
     db.collection("sessions").deleteMany({ userId: objectId }),
   ]);
