@@ -9,7 +9,7 @@ import { createGlobalStyle, css } from "styled-components";
  * Scales:
  *   spacing   xs · s · m · ml · l · xl · xxl   (4px grid)
  *             vertical rhythm between elements is m everywhere
- *   font-size xs · s · m · l · xl
+ *   font-size xs · s · m · l · xl · hero
  *   button    one height for every button (40px)
  *   field     one height for inputs and picker options
  *   icon      s · m · l · xl
@@ -72,6 +72,7 @@ const tokens = css`
     --font-size-m: 1.25rem;
     --font-size-l: 1.5rem;
     --font-size-xl: 2rem;
+    --font-size-hero: 3rem; /* wordmark on the login page */
 
     --line-height-tight: 1.15;
     --line-height-text: 1.45;
@@ -104,6 +105,9 @@ const tokens = css`
     --icon-l: 1.5rem;
     --icon-xl: 2rem;
     --avatar-size: var(--button-height);
+    --avatar-size-l: 6rem; /* profile header */
+    --hero-logo-size: 6rem; /* login page */
+    --count-badge-size: 1.25rem; /* number on a tab, e.g. open mate requests */
     --logo-size: 2rem;
     --logo-gap: 0.375rem; /* off the 4px grid on purpose: logo + wordmark read as one */
     --badge-size: 2rem;

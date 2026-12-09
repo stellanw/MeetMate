@@ -4,7 +4,8 @@ const { Schema } = mongoose;
 
 /*
  * Users register with email + password (/api/account/register).
- * Older accounts come from the former GitHub login (image = GitHub picture).
+ * Older accounts come from the former GitHub login (image = GitHub picture
+ * until a new one is uploaded).
  * Private fields are `select: false`, so lists like /api/users never send
  * them; load them explicitly with .select("+field") where needed.
  */
@@ -15,6 +16,14 @@ const userSchema = new Schema({
   emailVerified: { type: Date, select: false },
   friends: [{ type: String }],
   friendRequests: [{ type: String }],
+
+  // public profile
+  bio: { type: String },
+  location: { type: String },
+  interests: [{ type: String }], // category values, see utils/categories.js
+
+  // uploaded profile picture (JPEG); `image` then points to /api/users/:id/avatar
+  avatar: { type: Buffer, select: false },
 
   // password login
   passwordHash: { type: String, select: false },

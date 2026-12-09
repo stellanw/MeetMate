@@ -17,7 +17,7 @@ export default function AuthForm({ title, onSubmit, children }) {
   return (
     <Card $padded>
       <Stack as="form" $gap="m" onSubmit={onSubmit} aria-label={title}>
-        <SectionTitle as="h1">{title}</SectionTitle>
+        <SectionTitle>{title}</SectionTitle>
         {children}
       </Stack>
     </Card>
