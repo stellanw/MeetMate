@@ -55,12 +55,17 @@ const tokens = css`
     --color-category-default: var(--color-bg);
 
     /* Typography */
-    --font-heading: ${({ $fontHeading }) => $fontHeading}, serif;
-    --font-text: ${({ $fontText }) => $fontText}, serif;
-    --font-title: ${({ $fontTitle }) => $fontTitle}, sans-serif; /* headings, labels, wordmark */
+    /*
+     * Two roles, two fonts:
+     *   content  what users read and write: activity names, dates, values,
+     *            descriptions, inputs – plus the header (wordmark, page titles)
+     *   label    the interface around it: labels, section titles, buttons,
+     *            placeholders, hints, toasts, pickers
+     */
+    --font-content: ${({ $fontContent }) => $fontContent}, sans-serif;
+    --font-label: ${({ $fontLabel }) => $fontLabel}, serif;
     --font-weight-brand: 800;
     --font-weight-title: 700;
-    --font-weight-label: 500;
 
     --font-size-xs: 0.8rem;
     --font-size-s: 1rem;
@@ -135,7 +140,7 @@ export default createGlobalStyle`
 
   body {
     margin: 0;
-    font-family: var(--font-text);
+    font-family: var(--font-content);
     font-size: var(--font-size-s);
     line-height: var(--line-height-text);
     color: var(--color-text);
@@ -147,7 +152,6 @@ export default createGlobalStyle`
   h3,
   h4 {
     margin: 0;
-    font-family: var(--font-title);
     font-weight: var(--font-weight-title);
     line-height: var(--line-height-tight);
   }
@@ -184,6 +188,10 @@ export default createGlobalStyle`
     cursor: pointer;
   }
 
+  ::placeholder {
+    font-family: var(--font-label);
+  }
+
   :focus-visible {
     outline: var(--border-medium) solid var(--color-text);
     outline-offset: var(--border-medium);
@@ -195,7 +203,7 @@ export default createGlobalStyle`
 
   /* react-toastify */
   .Toastify__toast {
-    font-family: var(--font-heading);
+    font-family: var(--font-label);
     color: var(--color-text);
     background-color: var(--color-bg);
     border: var(--border-medium) solid var(--color-text);

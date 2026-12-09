@@ -192,7 +192,6 @@ export default function HomePage() {
 }
 
 const StyledWeather = styled(Row)`
-  font-family: var(--font-heading);
   font-size: var(--font-size-s);
 
   img {
