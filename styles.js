@@ -105,6 +105,7 @@ const tokens = css`
     --icon-l: 1.5rem;
     --icon-xl: 2rem;
     --avatar-size: var(--button-height);
+    --avatar-size-s: var(--icon-l); /* inside a chip */
     --avatar-size-l: 6rem; /* profile header */
     --hero-logo-size: 6rem; /* login page */
     --count-badge-size: 1.25rem; /* number on a tab, e.g. open mate requests */

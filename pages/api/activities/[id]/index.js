@@ -1,5 +1,7 @@
 import dbConnect from "@/db/connect";
 import Activity from "@/db/models/Activity";
+import User from "@/db/models/User";
+import { PUBLIC_FIELDS } from "@/utils/publicProfile";
 import { canSeeActivity, isValidId, requireUser } from "@/utils/apiSession";
 
 export default async function handler(request, response) {
@@ -16,7 +18,12 @@ export default async function handler(request, response) {
   }
 
   if (request.method === "GET") {
-    return response.status(200).json(activity);
+    // who is in: author first, then everyone who joined (name + picture only)
+    const ids = [...new Set([activity.authorId, ...(activity.participants ?? [])])];
+    const users = await User.find({ _id: { $in: ids.filter(isValidId) } }, PUBLIC_FIELDS).lean();
+    const byId = new Map(users.map((person) => [String(person._id), person]));
+    const people = ids.map((personId) => byId.get(personId)).filter(Boolean);
+    return response.status(200).json({ ...activity.toObject(), people });
   }
 
   // editing and deleting is only allowed for the author
