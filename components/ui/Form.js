@@ -29,8 +29,7 @@ export const boxedStyles = css`
 `;
 
 export const FormLabel = styled.label`
-  font-family: var(--font-title);
-  font-weight: var(--font-weight-label);
+  font-family: var(--font-label);
 `;
 
 /* Label/value grid used in forms and detail views */
@@ -46,7 +45,6 @@ export const FormValue = styled.span`
   min-height: var(--field-height);
   display: flex;
   align-items: end;
-  font-family: var(--font-heading);
   border-bottom: var(--border-thin) solid var(--color-line-soft);
   overflow-wrap: anywhere;
 `;
@@ -55,7 +53,6 @@ export const TextInput = styled.input`
   width: 100%;
   height: var(--field-height);
   padding: 0;
-  font-family: var(--font-heading);
   background-color: transparent;
   border: none;
   border-bottom: var(--border-thin) solid var(--color-line-soft);
@@ -147,7 +144,7 @@ export const popoverStyles = css`
   z-index: var(--z-popover);
   margin: 0;
   padding: var(--space-s);
-  font-family: var(--font-heading);
+  font-family: var(--font-label);
   background-color: var(--color-bg);
   border: var(--border-medium) solid var(--color-text);
   border-radius: var(--radius-m);

@@ -165,7 +165,7 @@ const StyledOwnActivity = styled.div`
   justify-content: center;
   gap: var(--space-s);
   height: var(--button-height);
-  font-family: var(--font-heading);
+  font-family: var(--font-label);
   background-color: var(--color-confirm);
   border: var(--border-medium) solid var(--color-text);
   border-radius: var(--radius-m);

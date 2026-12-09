@@ -14,11 +14,14 @@ export const PageTitle = styled.h1`
   font-size: var(--font-size-m);
 `;
 
+/* part of the interface, not content → label font */
 export const SectionTitle = styled.h2`
+  font-family: var(--font-label);
   font-size: var(--font-size-s);
 `;
 
 export const StatusText = styled.p`
+  font-family: var(--font-label);
   padding-block: var(--space-m);
   color: var(--color-text-muted);
   text-align: center;

@@ -1,4 +1,4 @@
-import { Archivo, Averia_Serif_Libre, Noto_Serif } from "next/font/google";
+import { Archivo, Averia_Serif_Libre } from "next/font/google";
 import Head from "next/head";
 import GlobalStyle from "../styles";
 import { SITE_DESCRIPTION, pageTitle } from "@/utils/site";
@@ -8,19 +8,14 @@ import { SessionProvider } from "next-auth/react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const fontHeading = Averia_Serif_Libre({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fontTitle = Archivo({
+/* content: activity names, values, text, header – label: the interface around it */
+const fontContent = Archivo({
   weight: "variable",
   subsets: ["latin"],
   display: "swap",
 });
 
-const fontText = Noto_Serif({
+const fontLabel = Averia_Serif_Libre({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
@@ -42,9 +37,8 @@ export default function App({
         <meta name="theme-color" content="#efe8d8" />
       </Head>
       <GlobalStyle
-        $fontHeading={fontHeading.style.fontFamily}
-        $fontText={fontText.style.fontFamily}
-        $fontTitle={fontTitle.style.fontFamily}
+        $fontContent={fontContent.style.fontFamily}
+        $fontLabel={fontLabel.style.fontFamily}
       />
       <SWRConfig value={{ fetcher }}>
         <StyleSheetManager

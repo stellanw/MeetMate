@@ -31,7 +31,7 @@ export const buttonStyles = css`
   width: ${({ $wide, $square }) =>
     $wide ? "100%" : $square ? "var(--button-height)" : "auto"};
   padding: ${({ $square }) => ($square ? "0" : "0 var(--space-m)")};
-  font-family: var(--font-heading);
+  font-family: var(--font-label);
   font-size: var(--font-size-s);
   line-height: 1;
   color: var(--color-text);

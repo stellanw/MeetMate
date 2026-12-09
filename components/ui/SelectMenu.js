@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { FiChevronDown } from "react-icons/fi";
 import useDismiss from "@/hooks/useDismiss";
 import { boxedStyles, pickerOptionStyles, popoverStyles } from "./Form";
@@ -90,7 +90,6 @@ const StyledTrigger = styled.button`
   width: 100%;
   height: var(--field-height);
   padding: 0 var(--space-s);
-  font-family: var(--font-heading);
   text-align: left;
   cursor: pointer;
 
@@ -106,8 +105,12 @@ const StyledValue = styled.span`
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: ${({ $placeholder }) =>
-    $placeholder ? "var(--color-text-muted)" : "inherit"};
+  ${({ $placeholder }) =>
+    $placeholder &&
+    css`
+      font-family: var(--font-label);
+      color: var(--color-text-muted);
+    `}
 `;
 
 const StyledValidationInput = styled.input`

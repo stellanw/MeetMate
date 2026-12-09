@@ -89,7 +89,7 @@ const StyledCalendarCard = styled(Card)`
 
   .react-calendar {
     width: 100%;
-    font-family: var(--font-heading);
+    font-family: var(--font-label);
   }
 
   .react-calendar button {

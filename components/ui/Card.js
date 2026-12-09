@@ -151,14 +151,15 @@ export const CardCloseButton = styled(IconButton).attrs({
 export const CardTitleInput = styled.input`
   width: 100%;
   padding: 0;
-  font-family: var(--font-title);
   font-weight: var(--font-weight-title);
   font-size: var(--font-size-l);
   text-align: center;
   background-color: transparent;
   border: none;
 
+  /* previews the title, so the placeholder stays in the content font */
   &::placeholder {
+    font-family: var(--font-content);
     color: var(--color-text-muted);
   }
 
