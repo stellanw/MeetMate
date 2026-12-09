@@ -16,7 +16,7 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 
 ## Features
 
-- Sign in with GitHub
+- Sign in with GitHub or email + password (registration, password reset by email, lockout after repeated failed logins)
 - Create, edit, delete and join activities (name, date, time, location, category, description)
 - Color-coded categories: sports, outdoor, food & drinks, culture, party, cozy, other
 - Feed of your friends' upcoming activities, sorted by date; expired ones are hidden
@@ -27,7 +27,7 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 
 ## Tech stack
 
-Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (GitHub provider) · Fuse.js · react-day-picker · Jest & React Testing Library
+Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (GitHub + email/password with bcrypt) · Resend · Fuse.js · react-day-picker · Jest & React Testing Library
 
 ## Local development
 
@@ -46,6 +46,7 @@ You need:
 | `NEXTAUTH_SECRET` | `openssl rand -base64 32` |
 | `NEXTAUTH_URL` | `http://localhost:3000` (or your production URL) |
 | `WEATHER_API_KEY` | A free key from [weatherapi.com](https://www.weatherapi.com) |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Password reset emails via [Resend](https://resend.com), e.g. `MeetMate <hallo@your-domain.de>`. Optional locally: without them the reset link is printed in the terminal. |
 
 ## Scripts
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styled from "styled-components";
 
 /*
@@ -7,6 +8,7 @@ import styled from "styled-components";
  * SectionTitle  label above a group of content ("Deine nächste Aktivität", …)
  * StatusText    loading, empty and error states
  * Paragraphs    user text: blank lines → paragraphs, single line breaks kept
+ * TextLink      inline link in running text ("Passwort vergessen?")
  */
 
 /* Sits in the header next to the logo */
@@ -52,3 +54,10 @@ export function Paragraphs({ text }) {
     </StyledParagraphs>
   );
 }
+
+/* Inline link – underlined, so it reads as clickable without a shadow */
+export const TextLink = styled(Link)`
+  font-family: var(--font-label);
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+`;

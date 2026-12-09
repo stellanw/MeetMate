@@ -3,9 +3,8 @@ import { authOptions } from "@/pages/api/auth/[...nextauth]";
 import dbConnect from "@/db/connect";
 import User from "@/db/models/User";
 import Activity from "@/db/models/Activity";
+import { NAME_MAX, NAME_MIN } from "@/utils/authRules";
 
-const NAME_MIN = 2;
-const NAME_MAX = 40;
 
 /* PUT /api/users/me { name } – the signed-in user changes their display name */
 export default async function handler(request, response) {
