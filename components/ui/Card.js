@@ -71,7 +71,7 @@ export const Card = styled.div`
  * SplitCard
  * ---------
  * Card with a main area (name) and an aside separated by a thin line
- * (date/time, avatar, actions). Used for activities, profile and friends.
+ * (date/time, avatar, actions). Used for activities and people.
  *   $compact  true → lower height (friend lists)
  */
 export const SplitCard = styled(Card)`

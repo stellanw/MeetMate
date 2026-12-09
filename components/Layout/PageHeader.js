@@ -38,7 +38,11 @@ export default function PageHeader({ title, close }) {
         session &&
         (router.pathname === "/profil" ? (
           /* on the profile page itself: sign out instead of the profile link */
-          <Button onClick={() => signOut()} $square aria-label="Abmelden">
+          <Button
+            onClick={() => signOut({ callbackUrl: "/" })}
+            $square
+            aria-label="Abmelden"
+          >
             <FiLogOut />
           </Button>
         ) : (

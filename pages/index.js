@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/Form";
 import { Row, Stack } from "@/components/ui/Layout";
 import { StatusText } from "@/components/ui/Typography";
+import useMates from "@/utils/useMates";
 
 export default function HomePage() {
   const { data: session, status } = useSession();
@@ -21,7 +22,9 @@ export default function HomePage() {
   const { data: activities, isLoading: activitiesIsLoading } = useSWR(
     session ? "/api/activities" : null
   );
-  const appUserFriendsList = session?.user?.friends ?? [];
+  // fresh from the server – a mate accepted a minute ago counts right away
+  const { data: mateLists } = useMates();
+  const mateIds = new Set((mateLists?.mates ?? []).map((mate) => mate._id));
   const [weather, setWeather] = useState(null);
   const [condition, setCondition] = useState(null);
   const [city, setCity] = useState("Berlin");
@@ -136,7 +139,7 @@ export default function HomePage() {
   };
 
   const friendsActivities = displayedActivities.filter((activity) =>
-    appUserFriendsList?.find((user) => user === activity.authorId)
+    mateIds.has(activity.authorId)
   );
 
   return (
