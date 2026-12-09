@@ -9,7 +9,7 @@ import { CATEGORIES } from "@/utils/categories";
 
 /*
  * GET    /api/users/me → own profile for the profile form
- * PUT    /api/users/me { name, bio, location, interests } → change the profile
+ * PUT    /api/users/me { name?, bio?, location?, interests? } → change these fields
  * DELETE /api/users/me          → delete the account and everything linked to it
  */
 export default async function handler(request, response) {
@@ -34,30 +34,40 @@ export default async function handler(request, response) {
     return response.status(405).json({ message: "Method not allowed" });
   }
 
-  const name = String(request.body?.name ?? "").trim();
-  const bio = String(request.body?.bio ?? "").trim();
-  const location = String(request.body?.location ?? "").trim();
-  const validCategories = new Set(CATEGORIES.map(({ value }) => value));
-  const interests = [...new Set(request.body?.interests ?? [])].filter((value) =>
-    validCategories.has(value)
-  );
+  // only the fields that are sent change – each profile tile saves its own
+  const body = request.body ?? {};
+  const changes = {};
 
-  if (name.length < NAME_MIN || name.length > NAME_MAX) {
-    return response
-      .status(400)
-      .json({ message: `Der Name braucht ${NAME_MIN} bis ${NAME_MAX} Zeichen.` });
+  if ("name" in body) {
+    const name = String(body.name ?? "").trim();
+    if (name.length < NAME_MIN || name.length > NAME_MAX) {
+      return response
+        .status(400)
+        .json({ message: `Der Name braucht ${NAME_MIN} bis ${NAME_MAX} Zeichen.` });
+    }
+    changes.name = name;
   }
-  if (bio.length > BIO_MAX || location.length > LOCATION_MAX) {
+  if ("bio" in body) changes.bio = String(body.bio ?? "").trim();
+  if ("location" in body) changes.location = String(body.location ?? "").trim();
+  if ((changes.bio?.length ?? 0) > BIO_MAX || (changes.location?.length ?? 0) > LOCATION_MAX) {
     return response.status(400).json({ message: "Der Text ist zu lang." });
+  }
+  if ("interests" in body) {
+    const validCategories = new Set(CATEGORIES.map(({ value }) => value));
+    changes.interests = [...new Set(Array.isArray(body.interests) ? body.interests : [])]
+      .filter((value) => validCategories.has(value));
+  }
+  if (Object.keys(changes).length === 0) {
+    return response.status(400).json({ message: "Nichts zu speichern." });
   }
 
   await dbConnect();
   const userId = user.id;
-  await User.updateOne({ _id: userId }, { $set: { name, bio, location, interests } });
+  await User.updateOne({ _id: userId }, { $set: changes });
   // activities store the author name – keep them in sync
-  await Activity.updateMany({ authorId: userId }, { author: name });
+  if (changes.name) await Activity.updateMany({ authorId: userId }, { author: changes.name });
 
-  return response.status(200).json({ name, bio, location, interests });
+  return response.status(200).json(changes);
 }
 
 async function deleteAccount(userId) {
