@@ -16,7 +16,7 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 
 ## Features
 
-- Sign in with GitHub
+- Sign in with email + password (registration, password reset by email, lockout after repeated failed logins); the original GitHub login was replaced
 - Create, edit, delete and join activities (name, date, time, location, category, description)
 - Color-coded categories: sports, outdoor, food & drinks, culture, party, cozy, other
 - Feed of your friends' upcoming activities, sorted by date; expired ones are hidden
@@ -24,10 +24,13 @@ The original team repository lives at [alex96dev/MeetMate](https://github.com/al
 - "Next activity" highlight and current weather
 - Calendar view with all activities per day
 - Friends list with fuzzy search, friend requests (send / accept / deny) and removing friends
+- Privacy: activities are only visible to their author, the author's mates and participants; no emails in public lists
+- Delete your own account (removes activities, mates and requests)
+- Impressum and privacy policy pages
 
 ## Tech stack
 
-Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (GitHub provider) · Fuse.js · react-day-picker · Jest & React Testing Library
+Next.js 13 (Pages Router) · React 18 · Styled Components · SWR · Zustand · MongoDB with Mongoose · NextAuth (email/password with bcrypt, JWT sessions) · Nodemailer (SMTP) · Fuse.js · react-day-picker · Jest & React Testing Library
 
 ## Local development
 
@@ -42,10 +45,10 @@ You need:
 | Variable | Where to get it |
 | --- | --- |
 | `MONGODB_URI` | A MongoDB database, e.g. a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster |
-| `GITHUB_ID`, `GITHUB_SECRET` | A [GitHub OAuth App](https://github.com/settings/developers) with callback URL `http://localhost:3000/api/auth/callback/github` |
 | `NEXTAUTH_SECRET` | `openssl rand -base64 32` |
 | `NEXTAUTH_URL` | `http://localhost:3000` (or your production URL) |
 | `WEATHER_API_KEY` | A free key from [weatherapi.com](https://www.weatherapi.com) |
+| `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Password reset emails via SMTP, e.g. a mailbox of your web hosting (or `RESEND_API_KEY` for [Resend](https://resend.com) instead). Optional locally: without them the reset link is printed in the terminal. |
 
 ## Scripts
 

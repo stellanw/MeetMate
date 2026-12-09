@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { useSWRConfig } from "swr";
 import { toast } from "react-toastify";
-import { FiSave, FiX } from "react-icons/fi";
+import { FiSave, FiTrash2, FiX } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import {
   Card,
@@ -11,13 +11,28 @@ import {
   TitleCard,
 } from "@/components/ui/Card";
 import { Container, Stack } from "@/components/ui/Layout";
-import { StatusText } from "@/components/ui/Typography";
+import { SectionTitle } from "@/components/ui/Typography";
 
 /* Edit the own profile – same layout as the activity form */
 export default function ProfileForm({ onClose }) {
   const { data: session, update } = useSession();
   const { mutate } = useSWRConfig();
   const [isSaving, setIsSaving] = useState(false);
+
+  async function handleDeleteAccount() {
+    const confirmed = window.confirm(
+      "Möchtest du dein Konto wirklich löschen? Deine Aktivitäten, Mates und Anfragen werden dauerhaft entfernt."
+    );
+    if (!confirmed) return;
+
+    const response = await fetch("/api/users/me", { method: "DELETE" });
+    if (!response.ok) {
+      toast.error("Löschen fehlgeschlagen. Bitte versuch es noch einmal.");
+      return;
+    }
+    toast.success("Dein Konto wurde gelöscht.");
+    signOut({ callbackUrl: "/" });
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -64,12 +79,23 @@ export default function ProfileForm({ onClose }) {
 
         <Card $padded>
           <Stack $gap="m">
-            <StatusText as="p">
-              Dein Profilbild kommt von deinem GitHub-Account.
-            </StatusText>
-            <Button type="submit" $wide disabled={isSaving}>
+            <Button type="submit" $variant="confirm" $wide disabled={isSaving}>
               Speichern
               <FiSave />
+            </Button>
+          </Stack>
+        </Card>
+
+        <Card $padded>
+          <Stack $gap="m">
+            <SectionTitle>Konto löschen</SectionTitle>
+            <p>
+              Löscht dein Konto mit allen Aktivitäten, die du geplant hast,
+              deinen Mates und Anfragen. Das lässt sich nicht rückgängig machen.
+            </p>
+            <Button type="button" $variant="alert" $wide onClick={handleDeleteAccount}>
+              Konto löschen
+              <FiTrash2 />
             </Button>
           </Stack>
         </Card>

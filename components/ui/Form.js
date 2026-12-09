@@ -177,3 +177,23 @@ export function SearchField({ label = "Suchen", ...inputProps }) {
     </StyledSearchField>
   );
 }
+
+/*
+ * FormMessage – feedback after submitting (error or success).
+ * Same box as a card, but not clickable → no shadow.
+ *   $variant  "alert" (default) | "confirm"
+ */
+export const FormMessage = styled.p.attrs({ role: "status" })`
+  padding: var(--space-s) var(--space-m);
+  font-family: var(--font-label);
+  background-color: ${({ $variant = "alert" }) => `var(--color-${$variant})`};
+  border: var(--border-medium) solid var(--color-text);
+  border-radius: var(--radius-m);
+`;
+
+/* Small explanation below a field (e.g. password rules) */
+export const FormHint = styled.p`
+  font-family: var(--font-label);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+`;

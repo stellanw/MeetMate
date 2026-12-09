@@ -21,7 +21,16 @@ const fontLabel = Averia_Serif_Libre({
   display: "swap",
 });
 
-const fetcher = (url) => fetch(url).then((response) => response.json());
+/* errors (e.g. 401, 404) end up in SWR's `error`, not in `data` */
+const fetcher = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    const error = new Error(`Request failed: ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return response.json();
+};
 
 export default function App({
   Component,

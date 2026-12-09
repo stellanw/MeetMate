@@ -6,6 +6,7 @@ import { FiLogOut, FiUser, FiX } from "react-icons/fi";
 import Logo from "@/Icons/Logo";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { PageTitle } from "@/components/ui/Typography";
+import { APP_NAME, APP_WORDMARK } from "@/utils/site";
 
 /*
  * PageHeader – same on every page
@@ -21,13 +22,13 @@ export default function PageHeader({ title, close }) {
   return (
     <StyledHeader>
       <StyledBrand>
-        <Link href="/" aria-label="MeetMate – Startseite">
+        <Link href="/" aria-label={`${APP_NAME} – Startseite`}>
           <Logo />
         </Link>
         {title ? (
           <PageTitle>{title}</PageTitle>
         ) : (
-          <StyledAppName>MEET MATE</StyledAppName>
+          <StyledAppName>{APP_WORDMARK}</StyledAppName>
         )}
       </StyledBrand>
 
