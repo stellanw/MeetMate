@@ -81,7 +81,8 @@ export const TextArea = styled.textarea`
 const StyledSearchField = styled.label`
   ${boxedStyles}
   display: flex;
-  flex: 1;
+  /* fills a row; basis auto keeps the height when it stands alone in a column */
+  flex: 1 0 auto;
   align-items: center;
   gap: var(--space-s);
   height: var(--button-height);
